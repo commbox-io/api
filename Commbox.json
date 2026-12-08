@@ -4025,7 +4025,7 @@
           "Managers"
         ],
         "summary": "Update Manager",
-        "description": "Updates the manager's details. Only the fields sent are changed.<br><br>The password of an existing manager cannot be changed through the API. A request that contains Password returns 400 \"Password cannot be changed through the API. Use Forgot password, or ask an admin to reset it in CommBox.\"",
+        "description": "Updates the manager's details. Only the fields sent are changed.<br><br>The password of an existing manager cannot be changed through the API. A request with a Password other than null returns 400 \"Password cannot be changed through the API. Use Forgot password, or ask an admin to reset it in CommBox.\"",
         "operationId": "Update_Manager",
         "parameters": [
           {
@@ -4394,7 +4394,7 @@
           "Managers"
         ],
         "summary": "Create Manager",
-        "description": "This API creates a new agent or an admin in the system.<br>Required parameters include the full name, email address, and initial password.<br><br> Body params must also include if the new entity is an admin (IsAdmin Boolean is true) or an agent (IsAdmin Boolean is false).<br> Add the team Id and profile Id for the new agent (optional).<br><br>API returns a user Id.<br><br>The initial password must be 8 to 128 characters long and contain at least one uppercase letter, one lowercase letter, one digit and one special character from # ? ! @ $ % ^ & * -. Otherwise the API returns 400 \"Password does not meet the password policy\".<br><br>OverrideManager (Boolean, optional): when true and a manager with this Email already exists, that manager is updated instead of a new one being created. Only the fields sent are changed; fields left out keep their current values. Password must not be sent in this case, including when it reactivates a deleted manager (400 \"Password cannot be changed through the API. Use Forgot password, or ask an admin to reset it in CommBox.\"). A deleted manager is reactivated if a license is free, otherwise the API returns 403 \"Insufficient licenses\".",
+        "description": "This API creates a new agent or an admin in the system.<br>Required parameters include the full name, email address, and initial password.<br><br> Body params must also include if the new entity is an admin (IsAdmin Boolean is true) or an agent (IsAdmin Boolean is false).<br> Add the team Id and profile Id for the new agent (optional).<br><br>API returns a user Id.<br><br>The initial password must be 8 to 128 characters long and contain at least one uppercase letter, one lowercase letter, one digit and one special character from # ? ! @ $ % ^ & * -. Otherwise the API returns 400 \"Password does not meet the password policy\".<br><br>OverrideManager (Boolean, optional): when true and a manager with this Email already exists, that manager is updated instead of a new one being created. Only the fields sent are changed; fields left out keep their current values. Password must be left out or null in this case, including when it reactivates a deleted manager (otherwise 400 \"Password cannot be changed through the API. Use Forgot password, or ask an admin to reset it in CommBox.\"). A deleted manager is reactivated if a license is free, otherwise the API returns 403 \"Insufficient licenses\".",
         "operationId": "Create_Manager",
         "requestBody": {
           "description": "Optional description for new mail object in  *Markdown*",
